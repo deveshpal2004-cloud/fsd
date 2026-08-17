@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fetch Products</title>
+
+    <style>
+        table {
+            width: 90%;
+            border-collapse: collapse;
+            margin: 20px auto;
+        }
+
+        th, td {
+            border: 1px solid black;
+            padding: 10px;
+            text-align: center;
+        }
+
+        th {
+            background-color: lightgray;
+        }
+
+        img {
+            object-fit: contain;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1 align="center">Product Details</h1>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Title</th>
+                <th>Image</th>
+                <th>Category</th>
+                <th>Rating</th>
+                <th>Price</th>
+                <th>Stock</th>
+            </tr>
+        </thead>
+
+        <tbody id="data">
+        </tbody>
+    </table>
+
+    <script>
+
+        async function loadProduct() {
+
+            try {
+
+                const response = await fetch(
+                    "https://dummyjson.com/products"
+                );
+
+                const data = await response.json();
+
+                const rows = data.products.map((i, index) => `
+
+                    <tr>
+                        <td>${i.title}</td>
+
+                        <td>
+                            <img src="${i.images[0]}"
+                                 width="50"
+                                 height="50">
+                        </td>
+
+                        <td>${i.category}</td>
+
+                        <td>${i.rating}</td>
+
+                        <td>${i.price}</td>
+
+                        <td>${i.stock}</td>
+                    </tr>
+
+                `).join("");
+
+                const el = document.getElementById("data");
+
+                el.innerHTML = rows;
+
+            }
+            catch (err) {
+
+                console.log(err);
+
+                document.getElementById("data").innerHTML =
+                    `<tr>
+                        <td colspan="6">Error loading products</td>
+                    </tr>`;
+            }
+        }
+
+        loadProduct();
+
+    </script>
+
+</body>
+
+</html>
